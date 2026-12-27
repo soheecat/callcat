@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="callcat3-touch.png">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>소희 전화야옹</title>
+<title>전화야옹</title>
 <style>
   :root {
     --bg: #F4F6F9;
@@ -233,7 +233,7 @@
 
   <header class="topbar">
     <div class="brand">
-      <span class="brand-title" id="appTitle">소희 전화야옹</span>
+      <span class="brand-title" id="appTitle">전화야옹</span>
     </div>
     <span class="top-cnt" id="topCount">누적 0회</span>
   </header>
@@ -357,7 +357,7 @@
         </div>
         <div style="font-size:11.5px;color:var(--quiet);line-height:1.5;margin:2px 0 9px;background:var(--card);border:1.2px solid var(--sky-bd);border-radius:10px;padding:8px 10px;">
           <b>[예약] 확정 규칙</b><br>
-          • 매일 3분 전화 · <b>금요일 오후 7시 / 다른 요일 오후 8시</b><br>
+          • 매일 3분 전화 · <b>보호자가 정한 시간</b><br>
           • <b>"오늘은 쉬어"</b> → 그날만 취소 (실패 아님 · 같은 대본부터 이어감)<br>
           • <b>"오늘은 9시"</b> → 그날만 변경 · 앱 주간 목표 <b>7회</b><br><br>
           <b>[1단계 대본] (3~5단어)</b><br>
@@ -375,7 +375,7 @@
           • 2번 연속 힘들어하면 1단계 하향 · 통화 후 <b>도장·기록·복습 자동 반영</b><br>
           • 통화 후: ① 혼자 답한 개수(대본 읽기 포함) ② 필요했던 도움 ③ 다음 연습 문장 1개 보고
         </div>
-        <a class="cta-link" href="prompt:소희 전화야옹 대본 3문장만 천천히 물어봐 줘! 4단계 도움·한 단어 칭찬·마지막 1개 교정 원칙 지켜 줘.">실제 AI 전화 요청 (피클 발신)</a>
+        <a class="cta-link" href="prompt:전화야옹 대본 3문장만 천천히 물어봐 줘! 4단계 도움·한 단어 칭찬·마지막 1개 교정 원칙 지켜 줘.">실제 AI 전화 요청 (피클 발신)</a>
       </div>
 
       <div class="sec cream" id="levelRoadSec">
@@ -451,7 +451,7 @@
       </div>
       <div class="set-sec">
         <div class="set-label">앱 이름</div>
-        <input class="inp" type="text" id="setAppTitle" maxlength="16" placeholder="소희 전화야옹">
+        <input class="inp" type="text" id="setAppTitle" maxlength="16" placeholder="전화야옹">
       </div>
       <div class="sheet-foot">
         <button type="button" class="btn-ghost" id="btnResetSet">기본값</button>
@@ -508,7 +508,7 @@ const COURSES = {
         expr: [['Nice to meet you.','만나서 반가워요.'],['I am good at ~.','~을 잘해요.']],
         lines: [
           { q: "Hi! What's your name?", qKo: '안녕! 이름이 뭐야?', hint: 'My name is ~ 또는 I am ~로 시작해요.', follow: 'What do your friends call you?',
-            ans: [["Hi, I'm Sohee.", '안녕, 나는 소희야.'], ['You can call me Sohee.', '소희라고 불러도 돼.']] },
+            ans: [["Hi, I'm Mina.", '안녕, 나는 미나야.'], ['You can call me Mina.', '미나라고 불러도 돼.']] },
           { q: 'What grade are you in?', qKo: '몇 학년이야?', hint: '숫자 뒤에 grade를 붙여요.', follow: 'Do you like your class this year?',
             ans: [["I'm in elementary school.", '초등학생이야.'], ["I'm almost in middle school.", '곧 중학생이 돼.']] },
           { q: 'How would you describe yourself?', qKo: '너는 어떤 성격이야?', hint: 'kind, funny, bright 중 골라 봐요.', follow: 'Why do you think so?',
@@ -675,7 +675,7 @@ const COURSES = {
         expr: [['Let me introduce myself.','제 소개를 할게요.'],['My strength is ~.','제 장점은 ~입니다.']],
         lines: [
           { q: 'Start your 30-second self introduction.', qKo: '30초 자기소개를 시작해 볼래요?', hint: 'Hello everyone! + 이름 + 학교 순서로 시작해요.', follow: 'Add one fun fact about yourself!',
-            ans: [["Hello everyone, I'm Sohee.", '여러분 안녕하세요, 저는 소희예요.'], ['I love learning new English words.', '새 영어 단어 배우는 걸 좋아해요.']] },
+            ans: [["Hello everyone, I'm Mina.", '여러분 안녕하세요, 저는 미나예요.'], ['I love learning new English words.', '새 영어 단어 배우는 걸 좋아해요.']] },
           { q: 'What is one strength you are proud of?', qKo: '자랑스러운 장점 하나가 뭐예요?', hint: 'My strength is being ~ / I always try to ~', follow: 'Can you give a short example?',
             ans: [['My strength is never giving up.', '제 장점은 포기하지 않는 거예요.'], ['I am good at listening to friends.', '친구 이야기를 잘 들어 줘요.']] },
           { q: 'What is your goal for next year?', qKo: '내년 목표는 무엇인가요?', hint: 'Next year, I want to ~', follow: 'How will you practice for it?',
@@ -930,7 +930,7 @@ let state = {
   bubbleFont: get('sc_bubble_font', 'base'),
   bubbleSize: get('sc_bubble_size', 'md'),
   catName: get('sc_cat_name', ''),
-  appTitle: get('sc_app_title', '소희 전화야옹'),
+  appTitle: get('sc_app_title', '전화야옹'),
   previewStage: '',
   mode: 'start', // start | warmup | practice | done
   showMore: false,
@@ -1004,7 +1004,7 @@ function speak(text){
 function applyTheme(){
   if (state.theme === 'sky') document.documentElement.removeAttribute('data-theme');
   else document.documentElement.setAttribute('data-theme', state.theme);
-  const title = (state.appTitle || '소희 전화야옹').trim() || '소희 전화야옹';
+  const title = (state.appTitle || '전화야옹').trim() || '전화야옹';
   document.title = title;
   document.getElementById('appTitle').textContent = title;
 }
@@ -1790,11 +1790,11 @@ document.getElementById('btnOpenSettings').addEventListener('click', openSetting
 document.getElementById('btnCloseSet').addEventListener('click', () => { applyTheme(); closeSettings(); });
 document.getElementById('setBackdrop').addEventListener('click', e => { if (e.target.id === 'setBackdrop') { applyTheme(); closeSettings(); } });
 document.getElementById('btnResetSet').addEventListener('click', () => {
-  draft = { cat: 'white', theme: 'sky', stage: '', bubble: '', bubbleFont: 'base', bubbleSize: 'md', catName: '', appTitle: '소희 전화야옹' };
+  draft = { cat: 'white', theme: 'sky', stage: '', bubble: '', bubbleFont: 'base', bubbleSize: 'md', catName: '', appTitle: '전화야옹' };
   document.getElementById('setBubbleInp').value = '';
   document.getElementById('bubbleCnt').textContent = '(0/15)';
   document.getElementById('setCatName').value = '';
-  document.getElementById('setAppTitle').value = '소희 전화야옹';
+  document.getElementById('setAppTitle').value = '전화야옹';
   document.documentElement.removeAttribute('data-theme');
   renderSettingsDraft();
 });
@@ -1806,7 +1806,7 @@ document.getElementById('btnSaveSet').addEventListener('click', () => {
   state.bubbleFont = draft.bubbleFont || 'base';
   state.bubbleSize = draft.bubbleSize || 'md';
   state.catName = (document.getElementById('setCatName').value || '').trim().slice(0, 10);
-  state.appTitle = (document.getElementById('setAppTitle').value || '').trim().slice(0, 16) || '소희 전화야옹';
+  state.appTitle = (document.getElementById('setAppTitle').value || '').trim().slice(0, 16) || '전화야옹';
   set('sc_cat', state.cat);
   set('sc_theme', state.theme);
   set('sc_bubble', state.bubble);
