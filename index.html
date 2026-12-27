@@ -61,9 +61,9 @@
   .hero-date { font-size: 11.5px; font-weight: 800; color: var(--navy); background: var(--sky-bg); border: 1px solid var(--sky-bd); border-radius: 999px; padding: 2px 9px; }
   .hero-stat { font-family: Jua, Pretendard, sans-serif; font-size: 15px; color: var(--ink); }
   .hero-stat b { color: var(--navy); font-size: 18px; }
-  .hero-chks { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 3px; margin: 2px 0; max-width: 100%; }
-  .hchk { width: 18px; height: 18px; border-radius: 5px; border: 1.4px solid var(--chk-bd); background: var(--chip-bg); display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; color: rgba(90,107,130,.56); transition: all .18s ease; }
-  .hchk.on { background: var(--navy); border-color: var(--navy); color: #FFF; font-size: 11px; font-weight: 900; }
+  .hero-chks { display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 2px; margin: 3px 0; max-width: 100%; }
+  .hchk { width: 17px; height: 17px; flex: 0 0 17px; border-radius: 50%; border: 1.4px solid var(--chk-bd); background: var(--chip-bg); display: inline-flex; align-items: center; justify-content: center; font-size: 9.5px; font-weight: 800; color: rgba(90,107,130,.62); transition: all .18s ease; line-height: 1; }
+  .hchk.on { background: var(--navy); border-color: var(--navy); color: #FFF; font-size: 10.5px; font-weight: 900; }
   .hero-goal { font-size: 11px; font-weight: 700; color: var(--quiet); }
 
   .hero-right { flex-direction: row; align-items: center; justify-content: flex-end; gap: 8px; padding: 14px 4px 20px 6px; position: relative; overflow: hidden; }
@@ -164,7 +164,7 @@
   .cal-nav { display: flex; align-items: center; gap: 6px; }
   .cal-arr { width: 30px; height: 30px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--chip-bg); color: var(--navy); font-size: 15px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
   .cal-ym { font-family: Jua, Pretendard, sans-serif; font-size: 16px; color: var(--ink); }
-  .cal-pill { font-size: 11.5px; font-weight: 800; color: #C13C56; background: #FDEEEF; border: 1.5px solid #F2BCC6; border-radius: 999px; padding: 4px 10px; }
+  .cal-pill { font-size: 11.5px; font-weight: 800; color: #6F52B8; background: #F4F0FF; border: 1.5px solid #CFC2F2; border-radius: 999px; padding: 4px 10px; }
   .cal-dow { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; font-size: 11.5px; font-weight: 800; color: var(--quiet); margin-bottom: 5px; }
   .cal-dow .sun { color: #D94848; }
   .cal-dow .sat { color: #2D6CB4; }
@@ -177,7 +177,7 @@
   .cal-cell.sun .cal-num, .cal-cell.hol .cal-num { color: #D94848; }
   .cal-cell.sat:not(.hol) .cal-num { color: #2D6CB4; }
   .cal-hol { font-size: 9px; font-weight: 700; color: #D94848; margin-top: 2px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; position: relative; z-index: 2; }
-  .cal-stamp { position: absolute; inset: 3px; margin: auto; width: 34px; height: 34px; border-radius: 999px; border: 2px solid rgba(229,75,111,.82); background: rgba(255,224,232,.56); color: #C92F57; font-family: Jua, Pretendard, sans-serif; font-size: 8.5px; line-height: 1.05; display: flex; align-items: center; justify-content: center; text-align: center; transform: rotate(-14deg); pointer-events: none; z-index: 1; }
+  .cal-stamp { position: absolute; inset: 3px; margin: auto; width: 34px; height: 34px; border-radius: 999px; border: 2px solid rgba(138,111,214,.85); background: rgba(235,227,255,.68); color: #6B4FC4; font-family: Jua, Pretendard, sans-serif; font-size: 8.5px; line-height: 1.05; display: flex; align-items: center; justify-content: center; text-align: center; transform: rotate(-14deg); pointer-events: none; z-index: 1; }
   .cal-note { font-size: 11.5px; color: var(--quiet); font-weight: 600; margin: 8px 2px 0; }
 
   .stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
