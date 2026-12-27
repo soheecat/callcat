@@ -61,9 +61,9 @@
   .hero-date { font-size: 11.5px; font-weight: 800; color: var(--navy); background: var(--sky-bg); border: 1px solid var(--sky-bd); border-radius: 999px; padding: 2px 9px; }
   .hero-stat { font-family: Jua, Pretendard, sans-serif; font-size: 15px; color: var(--ink); }
   .hero-stat b { color: var(--navy); font-size: 18px; }
-  .hero-chks { display: flex; align-items: center; gap: 6px; margin: 1px 0; }
-  .hchk { width: 24px; height: 24px; border-radius: 7px; border: 1.5px solid var(--chk-bd); background: var(--chip-bg); display: inline-flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 800; color: rgba(90,107,130,.52); transition: all .18s ease; }
-  .hchk.on { background: var(--navy); border-color: var(--navy); color: #FFF; font-size: 13.5px; font-weight: 900; }
+  .hero-chks { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 3px; margin: 2px 0; max-width: 100%; }
+  .hchk { width: 18px; height: 18px; border-radius: 5px; border: 1.4px solid var(--chk-bd); background: var(--chip-bg); display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; color: rgba(90,107,130,.56); transition: all .18s ease; }
+  .hchk.on { background: var(--navy); border-color: var(--navy); color: #FFF; font-size: 11px; font-weight: 900; }
   .hero-goal { font-size: 11px; font-weight: 700; color: var(--quiet); }
 
   .hero-right { flex-direction: row; align-items: center; justify-content: flex-end; gap: 8px; padding: 14px 4px 20px 6px; position: relative; overflow: hidden; }
@@ -241,11 +241,11 @@
   <section class="hero-split">
     <div class="hero-card hero-left">
       <span class="hero-date" id="heroDate">오늘</span>
-      <div class="hero-stat">이번 주 <b id="heroDone">0</b> / 3회</div>
-      <div class="hero-chks" id="heroChks" aria-label="이번 주 목표 3회 체크박스">
-        <span class="hchk">1</span><span class="hchk">2</span><span class="hchk">3</span>
+      <div class="hero-stat">이번 주 <b id="heroDone">0</b> / 7회</div>
+      <div class="hero-chks" id="heroChks" aria-label="이번 주 목표 7회 체크박스">
+        <span class="hchk">1</span><span class="hchk">2</span><span class="hchk">3</span><span class="hchk">4</span><span class="hchk">5</span><span class="hchk">6</span><span class="hchk">7</span>
       </div>
-      <div class="hero-goal">이번 주 목표 3회</div>
+      <div class="hero-goal">이번 주 목표 7회</div>
     </div>
     <div class="hero-card hero-right">
       <svg class="hero-hello" viewBox="0 0 112 48" aria-hidden="true">
@@ -355,12 +355,25 @@
           <button type="button" class="opt-btn" data-lvl="half">보통<small>균형</small></button>
           <button type="button" class="opt-btn" data-lvl="eng">어려움<small>영어만</small></button>
         </div>
-        <div style="font-size:11.5px;color:var(--quiet);line-height:1.48;margin:2px 0 9px;background:var(--card);border:1.2px solid var(--sky-bd);border-radius:10px;padding:8px 10px;">
-          <b>초5 완전 초급 통화 원칙</b><br>
-          1) 통화 때는 <b>대본에 있는 질문 3개만</b> 해요.<br>
-          2) 대답을 못하면 <b>① 기다리기 → ② 한글 뜻 → ③ 답 2개 중 고르기 → ④ 따라 말하기</b> 순으로 도와요.<br>
-          3) <b>단어 하나만 말해도 칭찬</b>하고, 완성 문장을 들려준 뒤 따라 하게 해요.<br>
-          4) 처음엔 틀린 걸 바로 지적하지 않고, <b>마지막에 1개만</b> 알려 줘요.
+        <div style="font-size:11.5px;color:var(--quiet);line-height:1.5;margin:2px 0 9px;background:var(--card);border:1.2px solid var(--sky-bd);border-radius:10px;padding:8px 10px;">
+          <b>[예약] 확정 규칙</b><br>
+          • 매일 3분 전화 · <b>금요일 오후 7시 / 다른 요일 오후 8시</b><br>
+          • <b>"오늘은 쉬어"</b> → 그날만 취소 (실패 아님 · 같은 대본부터 이어감)<br>
+          • <b>"오늘은 9시"</b> → 그날만 변경 · 앱 주간 목표 <b>7회</b><br><br>
+          <b>[1단계 대본] (3~5단어)</b><br>
+          1. Who is this? / This is my mom.<br>
+          2. Is your mom kind? / Yes, she is kind.<br>
+          3. What does your mom like? / She likes coffee.<br><br>
+          <b>[통화] 원칙</b><br>
+          • 천천히 · 한 번에 질문 하나 · <b>3개를 두 번 반복</b><br>
+          • 시간이 남으면 아이가 <b>"Who is this?"</b>라고 물어보게 하기<br>
+          • 막히면 <b>기다리기 → 한글 뜻 → 두 개 중 고르기 → 따라 말하기</b><br>
+          • 칭찬 먼저, 교정은 마지막에 1개만 · 힘들어하면 일찍 종료<br><br>
+          <b>[단계] &amp; [통화 후]</b><br>
+          • 같은 대본 약 3일 쓰고 질문 1개만 교체 (바꿀 대본은 전날 보여 줌)<br>
+          • 처음 4주는 1~2단계만 · 단계 변경은 <b>보호자 허락 시에만</b><br>
+          • 2번 연속 힘들어하면 낮추자고 안내<br>
+          • 통화 후: ① 혼자 답한 개수(대본 읽기 포함) ② 필요했던 도움 ③ 다음 연습 문장 1개 보고
         </div>
         <a class="cta-link" href="prompt:소희 전화야옹 대본 3문장만 천천히 물어봐 줘! 4단계 도움·한 단어 칭찬·마지막 1개 교정 원칙 지켜 줘.">실제 AI 전화 요청 (피클 발신)</a>
       </div>
@@ -1107,8 +1120,8 @@ function renderHero(){
     el.classList.toggle('on', on);
     el.textContent = on ? '✓' : String(idx + 1);
   });
-  const stage = state.previewStage || (wkDone >= 3 ? 'done' : 'relax');
-  const defaultBubble = wkDone >= 3 ? '이번 주 목표\n달성했다냥!' : wkDone > 0 ? '잘하고 있다냥!\n계속 가보자!' : '오늘도 가볍게\n시작하자냥!';
+  const stage = state.previewStage || (wkDone >= 7 ? 'done' : 'relax');
+  const defaultBubble = wkDone >= 7 ? '이번 주 목표\n달성했다냥!' : wkDone > 0 ? '잘하고 있다냥!\n계속 가보자!' : '오늘도 가볍게\n시작하자냥!';
   const bEl = document.getElementById('catBubble');
   const bf = BUBBLE_FONTS.find(f => f.k === state.bubbleFont) || BUBBLE_FONTS[0];
   const bs = BUBBLE_SIZES.find(s => s.k === state.bubbleSize) || BUBBLE_SIZES[1];
@@ -1133,7 +1146,7 @@ if (COURSES.perf && Array.isArray(COURSES.perf.topics)) {
       { q: 'Is your mom kind?', qKo: '엄마는 친절하신가요?', hint: 'Yes, she is kind. 처럼 짧게!', follow: 'Does she smile a lot?',
         ans: [['Yes, she is kind.', '네, 친절하세요.'], ['Yes, she is nice.', '네, 좋으세요.']] },
       { q: 'What does your mom like?', qKo: '엄마는 무엇을 좋아하시나요?', hint: '좋아하는 것 1개만 말해요.', follow: 'Do you like it too?',
-        ans: [['She likes cats.', '엄마는 고양이를 좋아하세요.'], ['She likes music.', '엄마는 음악을 좋아하세요.']] },
+        ans: [['She likes coffee.', '엄마는 커피를 좋아하세요.'], ['She likes cats.', '엄마는 고양이를 좋아하세요.']] },
     ];
   }
 }
