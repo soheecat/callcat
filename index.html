@@ -65,6 +65,9 @@
   .hchk { width: 17px; height: 17px; flex: 0 0 17px; border-radius: 50%; border: 1.4px solid var(--chk-bd); background: var(--chip-bg); display: inline-flex; align-items: center; justify-content: center; font-size: 9.5px; font-weight: 800; color: rgba(90,107,130,.62); transition: all .18s ease; line-height: 1; }
   .hchk.on { background: var(--navy); border-color: var(--navy); color: #FFF; font-size: 10.5px; font-weight: 900; }
   .hero-goal { font-size: 11px; font-weight: 700; color: var(--quiet); }
+  .hero-stamp-btn { margin-top: 4px; width: 100%; border: 1.5px solid #CFC2F2; background: #F4F0FF; color: #6F52B8; border-radius: 999px; padding: 5px 8px; font-family: Jua, Pretendard, sans-serif; font-size: 12px; line-height: 1.1; cursor: pointer; transition: transform .12s ease, background .15s ease; }
+  .hero-stamp-btn:active { transform: scale(.96); }
+  .hero-stamp-btn.done { background: #6F52B8; border-color: #6F52B8; color: #FFF; }
 
   .hero-right { flex-direction: row; align-items: center; justify-content: flex-end; gap: 8px; padding: 14px 4px 20px 6px; position: relative; overflow: hidden; }
   .hero-hello { position: absolute; top: 1px; right: 2px; width: 112px; height: 46px; pointer-events: none; user-select: none; }
@@ -245,7 +248,7 @@
       <div class="hero-chks" id="heroChks" aria-label="이번 주 목표 7회 체크박스">
         <span class="hchk">1</span><span class="hchk">2</span><span class="hchk">3</span><span class="hchk">4</span><span class="hchk">5</span><span class="hchk">6</span><span class="hchk">7</span>
       </div>
-      <div class="hero-goal">이번 주 목표 7회</div>
+      <button type="button" class="hero-stamp-btn" id="btnManualStamp">오늘 전화 완료! 도장 꾹</button>
     </div>
     <div class="hero-card hero-right">
       <svg class="hero-hello" viewBox="0 0 112 48" aria-hidden="true">
@@ -1120,6 +1123,12 @@ function renderHero(){
     el.classList.toggle('on', on);
     el.textContent = on ? '✓' : String(idx + 1);
   });
+  const stampBtn = document.getElementById('btnManualStamp');
+  if (stampBtn) {
+    const todayStamped = logs.some(l => l.date === todayStr());
+    stampBtn.classList.toggle('done', todayStamped);
+    stampBtn.textContent = todayStamped ? '오늘 도장 완료! ✓' : '오늘 전화 완료! 도장 꾹';
+  }
   const stage = state.previewStage || (wkDone >= 7 ? 'done' : 'relax');
   const defaultBubble = wkDone >= 7 ? '이번 주 목표\n달성했다냥!' : wkDone > 0 ? '잘하고 있다냥!\n계속 가보자!' : '오늘도 가볍게\n시작하자냥!';
   const bEl = document.getElementById('catBubble');
@@ -1887,6 +1896,35 @@ document.getElementById('calPrev').addEventListener('click', () => {
 document.getElementById('calNext').addEventListener('click', () => {
   state.calM += 1; if (state.calM > 11) { state.calM = 0; state.calY += 1; } renderCal();
 });
+const manualStampBtn = document.getElementById('btnManualStamp');
+if (manualStampBtn) {
+  manualStampBtn.addEventListener('click', () => {
+    const td = todayStr();
+    const already = getAllLogs().some(l => l.date === td);
+    if (already) {
+      showToast('오늘 참잘했어요 도장은 이미 찍혔어요!');
+      return;
+    }
+    const id = 'sc_log_manual_' + td.replace(/-/g, '') + '_' + Date.now();
+    set(id, JSON.stringify({
+      ts: Date.now(),
+      date: td,
+      course: '영어 전화',
+      topicId: 'manual_call',
+      topic: '오늘 전화 완료',
+      level: '1단계',
+      minutes: 3,
+      good: '오늘도 전화 끝까지 잘 해냈어요!',
+      fix: '',
+      retry: '',
+      script: '',
+      manual: true
+    }));
+    renderHero();
+    renderLogs();
+    showToast('오늘 참잘했어요 도장 꾹! 캘린더에 저장됐어요!');
+  });
+}
 
 function bindGuard(){
   const ask = document.getElementById('btnResetAsk');
