@@ -172,8 +172,8 @@
   .cal-dow .sun { color: #D94848; }
   .cal-dow .sat { color: #2D6CB4; }
   .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
-  .cal-cell { position: relative; min-height: 46px; border-radius: 10px; border: 1.5px solid transparent; display: flex; flex-direction: column; align-items: center; padding: 4px 1px 3px; overflow: hidden; }
-  .cal-cell.blank { pointer-events: none; }
+  .cal-cell { position: relative; min-height: 46px; border-radius: 10px; border: 1.5px solid transparent; display: flex; flex-direction: column; align-items: center; padding: 4px 1px 3px; overflow: hidden; cursor: pointer; }
+  .cal-cell.blank { pointer-events: none; cursor: default; }
   .cal-cell.today { border-color: #E4B248; background: #FFFDF6; }
   .cal-cell.stamped { cursor: pointer; }
   .cal-num { font-size: 12.5px; font-weight: 800; color: var(--ink); position: relative; z-index: 2; }
@@ -1585,7 +1585,7 @@ function renderCal(){
     if (hol) cls.push('hol');
     if (ds === tStr) cls.push('today');
     if (cnt > 0) cls.push('stamped');
-    html += '<div class="' + cls.join(' ') + '"' + (cnt > 0 ? ' data-cd="' + ds + '" data-cnt="' + cnt + '"' : '') + '>'
+    html += '<div class="' + cls.join(' ') + '" data-cd="' + ds + '" data-cnt="' + cnt + '">'
       + (cnt > 0 ? '<span class="cal-stamp">참<br>잘했어요</span>' : '')
       + '<span class="cal-num">' + d + '</span>'
       + (hol ? '<span class="cal-hol">' + esc(hol) + '</span>' : '')
@@ -1594,8 +1594,49 @@ function renderCal(){
   const grid = document.getElementById('calGrid');
   grid.innerHTML = html;
   grid.querySelectorAll('[data-cd]').forEach(el => el.addEventListener('click', () => {
-    const p = el.dataset.cd.split('-');
-    showToast(parseInt(p[1],10) + '월 ' + parseInt(p[2],10) + '일 · ' + el.dataset.cnt + '회 완료!');
+    const ds = el.dataset.cd;
+    const p = ds.split('-');
+    const md = parseInt(p[1], 10) + '월 ' + parseInt(p[2], 10) + '일';
+    if (ds > tStr) {
+      showToast('아직 오지 않은 날이에요!');
+      return;
+    }
+    const cnt = parseInt(el.dataset.cnt || '0', 10);
+    if (cnt === 0) {
+      const id = 'sc_log_manual_' + ds.replace(/-/g, '') + '_' + Date.now();
+      set(id, JSON.stringify({
+        ts: new Date(ds + 'T20:00:00').getTime() || Date.now(),
+        date: ds,
+        course: '영어 전화',
+        topicId: 'manual_call',
+        topic: '전화 완료 도장',
+        level: '1~2단계',
+        minutes: 3,
+        good: md + ' 전화 완료 도장을 찍었어요!',
+        fix: '',
+        retry: '',
+        script: '',
+        manual: true
+      }));
+      renderHero();
+      renderLogs();
+      showToast(md + ' 참잘했어요 도장 꾹!');
+      return;
+    }
+    const prefix = 'sc_log_manual_' + ds.replace(/-/g, '');
+    const manualKeys = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(prefix)) manualKeys.push(k);
+    }
+    if (manualKeys.length > 0) {
+      manualKeys.forEach(k => localStorage.removeItem(k));
+      renderHero();
+      renderLogs();
+      showToast(md + ' 수동 도장을 해제했어요.');
+    } else {
+      showToast(md + ' · ' + cnt + '회 완료 기록이 있어요!');
+    }
   }));
 }
 
