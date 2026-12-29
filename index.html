@@ -1160,6 +1160,24 @@ if (COURSES.perf && Array.isArray(COURSES.perf.topics)) {
   }
 }
 
+// Override d_school with easy 2단계 script requested by parent
+if (COURSES.daily && Array.isArray(COURSES.daily.topics)) {
+  const ds = COURSES.daily.topics.find(t => t.id === 'd_school');
+  if (ds) {
+    ds.level = '쉬움';
+    ds.goal = '학년·좋아하는 과목·함께 노는 친구를 짧게 말해요';
+    ds.lines = [
+      { q: 'What grade are you in?', qKo: '몇 학년이에요?', hint: 'I am in ~ grade. 로 말해요.', follow: 'Do you like your class?',
+        ans: [['I am in fifth grade.', '5학년이에요.'], ['I am in fourth grade.', '4학년이에요.']] },
+      { q: 'What subject do you like?', qKo: '어떤 과목을 좋아해요?', hint: 'art, math, music, English 중에서 골라요.', follow: 'Is it fun?',
+        ans: [['I like art. It is fun.', '미술이 좋아요. 재밌어요.'], ['I like English.', '영어가 좋아요.']] },
+      { q: 'Who do you play with?', qKo: '누구랑 같이 놀아요?', hint: 'I play with ~. 로 짧게 말해요.', follow: 'Do you play at break time?',
+        ans: [['I play with my friend.', '친구랑 같이 놀아요.'], ['I play with my friends.', '친구들이랑 같이 놀아요.']] },
+    ];
+    ds.review = ['I like art. It is fun.', '미술이 좋아요. 재밌어요.'];
+  }
+}
+
 const PRON_EXACT = {
   'This is my mom.': '디스 이즈 마이 맘.',
   'This is my dad.': '디스 이즈 마이 대드.',
